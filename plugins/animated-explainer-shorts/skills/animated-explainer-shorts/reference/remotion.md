@@ -14,6 +14,7 @@ The template in `template/` is a working Remotion 4 project. Start every new vid
 - `npm install`: first time only.
 - `npm run studio`: live preview in the browser.
 - `npx remotion still Main out/still.png --frame=45`: render a single frame. Use it constantly to check layout.
+- `npm run check`: render three frames per scene (captions hidden) and fail any scene that is static or nearly empty. `npm run check <id>` checks one scene. Thresholds: `MIN_MOTION`, `MIN_DETAIL` environment variables.
 - `npm run render`: render the whole video to `out/video.mp4`.
 - `npm run voice`: free Kokoro voiceover from each scene's `text` (writes `public/voice.wav` and sets scene times). Optional arguments: voice and speed, e.g. `node scripts/voice.mjs am_michael 1.05`.
 - `npm run captions`: transcribe `public/<voice>` into word captions (downloads whisper.cpp and a model the first time). Set `WHISPER_MODEL=base.en` for speed or `medium.en` for accuracy; the default is `small.en`.

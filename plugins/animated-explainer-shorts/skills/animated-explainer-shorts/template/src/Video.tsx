@@ -4,7 +4,8 @@ import { Captions } from "./Captions";
 import { sec, type Plan } from "./plan";
 import { SCENES } from "./scenes";
 
-export const Video: React.FC<{ plan: Plan | null }> = ({ plan }) => {
+// hideCaptions is used by `npm run check`, so captions popping in do not hide a static scene.
+export const Video: React.FC<{ plan: Plan | null; hideCaptions?: boolean }> = ({ plan, hideCaptions }) => {
   if (!plan) return null;
   return (
     <AbsoluteFill style={{ backgroundColor: "#101320" }}>
@@ -17,7 +18,7 @@ export const Video: React.FC<{ plan: Plan | null }> = ({ plan }) => {
           </Sequence>
         );
       })}
-      {plan.captions ? <Captions captions={plan.captions} /> : null}
+      {plan.captions && !hideCaptions ? <Captions captions={plan.captions} /> : null}
       {plan.voice ? <Audio src={staticFile(plan.voice)} /> : null}
     </AbsoluteFill>
   );

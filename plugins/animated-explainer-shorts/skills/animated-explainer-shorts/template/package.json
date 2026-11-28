@@ -7,13 +7,16 @@
     "render": "remotion render Main out/video.mp4",
     "still": "remotion still Main out/still.png",
     "captions": "node scripts/transcribe.mjs",
-    "voice": "node scripts/voice.mjs"
+    "voice": "node scripts/voice.mjs",
+    "check": "node scripts/check-motion.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",
+    "@remotion/bundler": "4.0.541",
     "@remotion/captions": "4.0.541",
     "@remotion/cli": "4.0.541",
     "@remotion/install-whisper-cpp": "4.0.541",
+    "@remotion/renderer": "4.0.541",
     "@remotion/three": "4.0.541",
     "kokoro-js": "1.2.1",
     "react": "19.2.0",

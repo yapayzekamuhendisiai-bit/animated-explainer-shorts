@@ -12,13 +12,14 @@ Apply these rules when you plan, write, animate or review a video. Story rules c
 When the user wants an actual video file, build it with Remotion (and Three.js for 3D) from the template in this skill.
 
 1. **Story first.** Write the script as beats (one idea per beat) using the Story rules below. Check the first sentence and the opening seconds before anything else.
-2. **Project.** Copy `template/` to a new folder, run `npm install`. Read `reference/remotion.md` before writing code, and `reference/threejs.md` before any 3D scene.
-3. **Voice.** If the user gives a voiceover (their recording or any text-to-speech file), put it in `public/` and set `"voice"` in `public/plan.json`. If they don't, put each line in its scene's `"text"` and run `npm run voice` (free Kokoro voice, English): it writes `public/voice.wav` and sets every scene's start and end. Pick a voice with `node scripts/voice.mjs am_michael` (male) or the default `af_heart` (female).
-4. **Timing.** Run `npm run captions` for word timestamps. With your own voice file, start each scene at the first word of the line it shows; with `npm run voice` this is already done.
-5. **Scenes.** Write one component per scene in `src/scenes/`, register it, and list the scenes in `plan.json`. Every spoken line gets its own visual.
-6. **Check.** Render stills (`npx remotion still Main out/still.png --frame=N`) at the start, middle and end of each scene, look at them, and fix anything that breaks the rules below.
-7. **Render.** `npm run render` writes `out/video.mp4`. Watch the first 3 seconds again before calling it done.
-8. **Fact-check and sources.** If the video states any facts (numbers, dates, names, records, causes, quotes), the video isn't done until they are checked. After the render, list every factual claim in the narration and on screen, then check each one against reliable sources. Use web search if you have it, and prefer primary sources (the official site, the original study, the agency or company itself) over blogs and aggregators.
+2. **Shot list.** Before any code, write `shots.md` with one row per spoken line: what we see, where the camera starts and where it ends, what moves, and how the shot turns into the next one. Follow the Visual direction rules below. If a row says "text on screen" or "an image", rethink it: find the thing itself to show and a way to move through it.
+3. **Project.** Copy `template/` to a new folder, run `npm install`. Read `reference/remotion.md` before writing code, and `reference/threejs.md` before any 3D scene.
+4. **Voice.** If the user gives a voiceover (their recording or any text-to-speech file), put it in `public/` and set `"voice"` in `public/plan.json`. If they don't, put each line in its scene's `"text"` and run `npm run voice` (free Kokoro voice, English): it writes `public/voice.wav` and sets every scene's start and end. Pick a voice with `node scripts/voice.mjs am_michael` (male) or the default `af_heart` (female).
+5. **Timing.** Run `npm run captions` for word timestamps. With your own voice file, start each scene at the first word of the line it shows; with `npm run voice` this is already done.
+6. **Scenes.** Write one component per scene in `src/scenes/`, register it, and list the scenes in `plan.json`. Every spoken line gets its own visual. Build 3D scenes from the kit in `src/kit/` (`<World>`, `<CameraRig>` with `moves`, `<Particles>`), the way `src/scenes/Orbit3DScene.tsx` does. Don't start from an empty canvas.
+7. **Check.** Run `npm run check`. It renders frames from every scene and fails any scene that is static (a slide, a frozen camera) or nearly empty. Fix every failing scene and run it again until all pass. Then look at the frames in `out/check/` and fix anything that breaks the rules below (render more stills with `npx remotion still Main out/still.png --frame=N` when needed).
+8. **Render.** `npm run render` writes `out/video.mp4`. Watch the first 3 seconds again before calling it done.
+9. **Fact-check and sources.** If the video states any facts (numbers, dates, names, records, causes, quotes), the video isn't done until they are checked. After the render, list every factual claim in the narration and on screen, then check each one against reliable sources. Use web search if you have it, and prefer primary sources (the official site, the original study, the agency or company itself) over blogs and aggregators.
    - If a claim is wrong or can't be confirmed, fix the script and the scene and render again. If the line is in the user's own voice recording, tell them exactly which sentence to re-record and what it should say.
    - Write `out/sources.md`: each claim, the scene it appears in, and the link that supports it, in a short list ready to paste into the video description. Put the same list in your reply to the user.
    - Only cite pages you actually opened and that actually say the claim. Never invent or guess a link. If you couldn't check a claim (for example, no web access), mark it as unverified in the list and say so.
@@ -40,6 +41,17 @@ Requirements: Node.js 18+ and ffmpeg. Remotion downloads its own headless Chrome
 9. Escalate: each beat raises the stakes or the surprise a little more than the one before.
 10. End on a line the viewer can repeat or use (a question to ask, a rule of thumb), not on a summary.
 11. Length is a free choice: use the length the story needs. In long videos, give a small payoff at least every 60-90 seconds.
+
+## Visual direction (3D first)
+
+1. Every scene is a living 3D space by default. Use 2D only when a flat diagram is genuinely clearer, and even then something moves.
+2. The camera is always moving: push in, orbit, crane, track. Hold it still only for a short beat after a punchline (about 0.5 s).
+3. No slides: no static image, title card, bullet list or text-only frame. Text is a caption or one punch word on top of a moving scene.
+4. Show the thing itself. If the line is about light, show light travelling; if it's about a size or a number, build it out of objects at that scale.
+5. One world: when lines continue the same idea, stay in the same 3D world and fly the camera to the next spot instead of cutting to a new scene. One `plan.json` entry can cover several lines; key the camera at each line's start.
+6. When the topic changes scale (planet, city, person, cell), travel through the scales in one continuous camera move.
+7. Every frame has a foreground, a subject and a background. Particles and fog give depth; `<World>` gives key, fill and rim light. Never light with ambient light alone.
+8. Keep the camera path clear: it must never pass through objects. Check the frames.
 
 ## Framing (vertical 1080x1920 unless stated)
 
@@ -106,4 +118,4 @@ Requirements: Node.js 18+ and ffmpeg. Remotion downloads its own headless Chrome
 1. Every number on screen has a real source and matches it.
 2. Never put first-person claims into the narration that the creator didn't actually do.
 3. Parody headlines use clearly made-up names, never imitations of real outlets.
-4. A video that teaches or states facts ships with a checked source list (step 8 of Making the video). No source, no claim.
+4. A video that teaches or states facts ships with a checked source list (step 9 of Making the video). No source, no claim.

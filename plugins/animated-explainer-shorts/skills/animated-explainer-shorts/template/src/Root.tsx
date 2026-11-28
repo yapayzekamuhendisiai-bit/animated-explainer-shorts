@@ -12,8 +12,8 @@ export const RemotionRoot: React.FC = () => (
     fps={30}
     width={1080}
     height={1920}
-    defaultProps={{ plan: null as Plan | null }}
-    calculateMetadata={async () => {
+    defaultProps={{ plan: null as Plan | null, hideCaptions: false }}
+    calculateMetadata={async ({ props }) => {
       const plan: Plan = await fetch(staticFile("plan.json")).then((r) => r.json());
       const end = Math.max(...plan.scenes.map((s) => s.end));
       return {
@@ -21,7 +21,7 @@ export const RemotionRoot: React.FC = () => (
         fps: plan.fps,
         width: plan.width,
         height: plan.height,
-        props: { plan },
+        props: { ...props, plan },
       };
     }}
   />
