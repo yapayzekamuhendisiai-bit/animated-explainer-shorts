@@ -18,6 +18,10 @@ When the user wants an actual video file, build it with Remotion (and Three.js f
 5. **Scenes.** Write one component per scene in `src/scenes/`, register it, and list the scenes in `plan.json`. Every spoken line gets its own visual.
 6. **Check.** Render stills (`npx remotion still Main out/still.png --frame=N`) at the start, middle and end of each scene, look at them, and fix anything that breaks the rules below.
 7. **Render.** `npm run render` writes `out/video.mp4`. Watch the first 3 seconds again before calling it done.
+8. **Fact-check and sources.** If the video states any facts (numbers, dates, names, records, causes, quotes), the video isn't done until they are checked. After the render, list every factual claim in the narration and on screen, then check each one against reliable sources. Use web search if you have it, and prefer primary sources (the official site, the original study, the agency or company itself) over blogs and aggregators.
+   - If a claim is wrong or can't be confirmed, fix the script and the scene and render again. If the line is in the user's own voice recording, tell them exactly which sentence to re-record and what it should say.
+   - Write `out/sources.md`: each claim, the scene it appears in, and the link that supports it, in a short list ready to paste into the video description. Put the same list in your reply to the user.
+   - Only cite pages you actually opened and that actually say the claim. Never invent or guess a link. If you couldn't check a claim (for example, no web access), mark it as unverified in the list and say so.
 
 Requirements: Node.js 18+ and ffmpeg. Remotion downloads its own headless Chrome on the first render.
 
@@ -102,3 +106,4 @@ Requirements: Node.js 18+ and ffmpeg. Remotion downloads its own headless Chrome
 1. Every number on screen has a real source and matches it.
 2. Never put first-person claims into the narration that the creator didn't actually do.
 3. Parody headlines use clearly made-up names, never imitations of real outlets.
+4. A video that teaches or states facts ships with a checked source list (step 8 of Making the video). No source, no claim.
