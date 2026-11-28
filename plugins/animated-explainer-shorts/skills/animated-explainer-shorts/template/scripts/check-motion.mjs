@@ -32,13 +32,13 @@ const spread = (a) => {
 };
 
 let failed = 0;
-for (const s of plan.scenes) {
+for (const [n, s] of plan.scenes.entries()) {
   if (only && s.id !== only) continue;
   const f0 = Math.round(s.start * plan.fps), f1 = Math.max(f0 + 1, Math.round(s.end * plan.fps) - 1);
   const frames = [0.15, 0.5, 0.85].map((k) => Math.round(f0 + (f1 - f0) * k));
   const imgs = [];
   for (const [k, frame] of frames.entries()) {
-    const output = path.join(outDir, `${s.id}-${k}.png`);
+    const output = path.join(outDir, `${String(n + 1).padStart(2, "0")}-${s.id}-${k}.png`);
     await renderStill({ composition, serveUrl, frame, output, imageFormat: "png", inputProps, chromiumOptions, overwrite: true });
     imgs.push(grey(output));
   }
@@ -48,7 +48,7 @@ for (const s of plan.scenes) {
   if (motion < MIN_MOTION) problems.push(`STATIC (motion ${motion.toFixed(3)} < ${MIN_MOTION}): move the camera or the subject through the whole scene`);
   if (detail < MIN_DETAIL) problems.push(`FLAT (detail ${detail.toFixed(3)} < ${MIN_DETAIL}): the frame is nearly empty; add a subject, depth or light`);
   if (problems.length) failed++;
-  console.log(`${problems.length ? "FAIL" : "ok  "}  ${s.id.padEnd(18)} motion ${motion.toFixed(3)}  detail ${detail.toFixed(3)}${problems.length ? "\n      " + problems.join("\n      ") : ""}`);
+  console.log(`${problems.length ? "FAIL" : "ok  "}  ${`${n + 1}. ${s.id}`.padEnd(18)} motion ${motion.toFixed(3)}  detail ${detail.toFixed(3)}${problems.length ? "\n      " + problems.join("\n      ") : ""}`);
 }
 console.log(failed ? `\n${failed} scene(s) failed. Fix them and run npm run check again.` : "\nAll scenes pass. Frames are in out/check/ - look at them too.");
 process.exit(failed ? 1 : 0);
