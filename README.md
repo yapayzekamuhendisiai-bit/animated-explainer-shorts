@@ -5,7 +5,7 @@ Claude can already write video code. What it doesn't know is what makes people k
 ## What's inside
 
 - **Rules** Claude follows while planning, writing and animating: story, the first sentence, the opening seconds, framing for vertical video, camera, editing, character animation, captions, voice.
-- **A 3D kit**: a finished world (sky, fog, key/fill/rim light), a camera rig with ready-made moves (push-in, orbit, crane, handheld, shake) and a particle system. Claude builds scenes from these instead of an empty canvas.
+- **A 3D kit**: a finished world (sky with sun and haze, light from the sky, filmic colour, fog, soft shadows), a camera rig with ready-made moves (push-in, orbit, crane, handheld, shake), wind-swayed grass for close-up detail, and a particle system for things the story is about. Claude builds scenes from these instead of an empty canvas.
 - **A motion check** (`npm run check`) that fails static or empty scenes, so slides and frozen shots never reach the final video.
 - **A video workflow**: script → shot list → voiceover → word timestamps → scenes timed to the voice → still checks → render → fact-check with source links.
 - **Remotion and Three.js notes** that prevent broken renders (flicker, random frames, black 3D frames).

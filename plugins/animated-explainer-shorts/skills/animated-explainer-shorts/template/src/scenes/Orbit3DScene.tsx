@@ -1,11 +1,10 @@
 import React from "react";
 import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
-import * as THREE from "three";
-import { CameraRig, Particles, World, moves } from "../kit";
+import { CameraRig, World, moves } from "../kit";
 
 // Example 3D scene built with the kit: a finished world, a moving camera, a subject with
-// squash and stretch, and particles for depth. Copy this pattern; replace the content.
+// squash and stretch, and blocks for depth. Copy this pattern; replace the content.
 // Everything is driven by useCurrentFrame(), never by useFrame() or clocks.
 export const Orbit3DScene: React.FC<{ text?: string; color?: string }> = ({ color = "#ff7a2f" }) => {
   const frame = useCurrentFrame();
@@ -23,7 +22,7 @@ export const Orbit3DScene: React.FC<{ text?: string; color?: string }> = ({ colo
 
   return (
     <AbsoluteFill>
-      <ThreeCanvas width={width} height={height} shadows gl={{ toneMapping: THREE.LinearToneMapping }} camera={{ fov: 42, position: [7, 9, 13] }}>
+      <ThreeCanvas width={width} height={height} shadows camera={{ fov: 42, position: [7, 9, 13] }}>
         <World preset="studio" />
         <CameraRig keys={keys} />
         {/* Middle ground: blocks of different heights around the subject. */}
@@ -41,8 +40,6 @@ export const Orbit3DScene: React.FC<{ text?: string; color?: string }> = ({ colo
           <sphereGeometry args={[0.6, 48, 32]} />
           <meshStandardMaterial color={color} roughness={0.35} />
         </mesh>
-        {/* Foreground and background depth. */}
-        <Particles count={500} seed="dust" area={[30, 10, 30]} center={[0, 5, 0]} size={[0.02, 0.06]} colors={["#ffe3b8", "#ffffff"]} mode="drift" />
       </ThreeCanvas>
     </AbsoluteFill>
   );

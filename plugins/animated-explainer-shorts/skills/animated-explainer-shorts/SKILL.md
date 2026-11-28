@@ -50,8 +50,10 @@ Requirements: Node.js 18+ and ffmpeg. Remotion downloads its own headless Chrome
 4. Show the thing itself. If the line is about light, show light travelling; if it's about a size or a number, build it out of objects at that scale.
 5. One world: when lines continue the same idea, stay in the same 3D world and fly the camera to the next spot instead of cutting to a new scene. One `plan.json` entry can cover several lines; key the camera at each line's start.
 6. When the topic changes scale (planet, city, person, cell), travel through the scales in one continuous camera move.
-7. Every frame has a foreground, a subject and a background. Particles and fog give depth; `<World>` gives key, fill and rim light. Never light with ambient light alone.
-8. Keep the camera path clear: it must never pass through objects. Check the frames.
+7. Every frame has a foreground, a subject and a background. Depth comes from fog, layered shapes (hills, buildings, rocks) and close-up detail like `<Grass>`.
+8. Particles only show something the narration is about (light travelling, rain, molecules, sparks). No decorative particle clouds "for atmosphere", and they leave when their line is over.
+9. Finished look: `<World look="real">` (filmic tone mapping and light from the sky), a saturated subject that stands out from its background, detail near the camera, varied materials (roughness, colour). If a frame looks like an unfinished game prototype (flat light, empty ground, bare grey shapes), it isn't done.
+10. Keep the camera path clear: it must never pass through objects. Check the frames.
 
 ## Framing (vertical 1080x1920 unless stated)
 
@@ -78,7 +80,7 @@ Requirements: Node.js 18+ and ffmpeg. Remotion downloads its own headless Chrome
 5. Low angle = power or threat, high angle = small or helpless, eye level = neutral.
 6. If two characters face each other, keep each one on its own side for the whole scene.
 7. In 3D: FOV 35-50 degrees, depth from foreground, middle and background layers. Move the camera (dolly) rather than changing the FOV (zoom).
-8. In 3D cartoon scenes, use linear tone mapping and a slight saturation boost; filmic tone mapping washes cartoon colours out.
+8. Realistic 3D: `<World look="real">` (filmic tone mapping). Flat cartoon 3D: `<World look="cartoon">` (linear), because filmic tone mapping washes flat cartoon colours out.
 
 ## Editing and pacing
 
