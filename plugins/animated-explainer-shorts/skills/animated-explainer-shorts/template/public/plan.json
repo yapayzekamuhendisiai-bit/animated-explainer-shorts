@@ -1,0 +1,23 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    { "id": "claim", "start": 0, "end": 2.6, "text": "Your first sentence is a claim.", "props": { "title": "NOT A QUESTION" } },
+    { "id": "orbit3d", "start": 2.6, "end": 5.5, "text": "3D scenes work the same way." }
+  ],
+  "captions": [
+    { "text": "Your", "startMs": 0, "endMs": 300, "timestampMs": 150, "confidence": 1 },
+    { "text": " first", "startMs": 300, "endMs": 650, "timestampMs": 475, "confidence": 1 },
+    { "text": " sentence", "startMs": 650, "endMs": 1150, "timestampMs": 900, "confidence": 1 },
+    { "text": " is", "startMs": 1150, "endMs": 1350, "timestampMs": 1250, "confidence": 1 },
+    { "text": " a", "startMs": 1350, "endMs": 1450, "timestampMs": 1400, "confidence": 1 },
+    { "text": " claim.", "startMs": 1450, "endMs": 2200, "timestampMs": 1800, "confidence": 1 },
+    { "text": " 3D", "startMs": 2700, "endMs": 3100, "timestampMs": 2900, "confidence": 1 },
+    { "text": " scenes", "startMs": 3100, "endMs": 3600, "timestampMs": 3350, "confidence": 1 },
+    { "text": " work", "startMs": 3600, "endMs": 3900, "timestampMs": 3750, "confidence": 1 },
+    { "text": " the", "startMs": 3900, "endMs": 4050, "timestampMs": 3975, "confidence": 1 },
+    { "text": " same", "startMs": 4050, "endMs": 4400, "timestampMs": 4225, "confidence": 1 },
+    { "text": " way.", "startMs": 4400, "endMs": 5000, "timestampMs": 4700, "confidence": 1 }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "video-template",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Main out/video.mp4",
+    "still": "remotion still Main out/still.png",
+    "captions": "node scripts/transcribe.mjs",
+    "voice": "node scripts/voice.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/captions": "4.0.541",
+    "@remotion/cli": "4.0.541",
+    "@remotion/install-whisper-cpp": "4.0.541",
+    "@remotion/three": "4.0.541",
+    "kokoro-js": "1.2.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.541",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/three": "0.180.0",
+    "typescript": "5.9.3"
+  }
+}

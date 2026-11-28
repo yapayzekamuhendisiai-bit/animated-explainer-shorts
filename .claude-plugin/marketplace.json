@@ -1,0 +1,11 @@
+{
+  "name": "yapayzekamuhendisi-skills",
+  "owner": { "name": "Hozan Baydu" },
+  "plugins": [
+    {
+      "name": "animated-explainer-shorts",
+      "source": "./plugins/animated-explainer-shorts",
+      "description": "Make better videos with Claude: hooks that hold, real stories, edited-feeling camera and pacing, synced captions, and a working Remotion + Three.js template that renders to MP4."
+    }
+  ]
+}
